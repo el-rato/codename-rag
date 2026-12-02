@@ -1,6 +1,6 @@
 import os, time
 from dotenv import load_dotenv
-import fitz
+import pymupdf
 import numpy as np
 import faiss
 from sentence_transformers import SentenceTransformer
@@ -12,7 +12,7 @@ load_dotenv()
 #pdf parsing
 
 pdf_path = "data/raw/---.pdf"
-doc = fitz.open(pdf_path)
+doc = pymupdf.open(pdf_path)
 print(f"[pdf]{doc.page_count} pages")
 print(f"[pdf] page 1 preview: {doc[0].get_text()[:200]!r}")
 
